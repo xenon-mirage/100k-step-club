@@ -162,10 +162,10 @@ document.querySelectorAll([
 })();
 
 
-/* ========== COUNTDOWN TO NOVEMBER 14, 2026 ========== */
+/* ========== COUNTDOWN TO JANUARY 4, 2027 ========== */
 
 (function () {
-  var target = new Date('2026-11-14T00:00:00').getTime();
+  var target = new Date('2027-01-04T00:00:00').getTime();
   var dEl = document.getElementById('cd-d');
   var hEl = document.getElementById('cd-h');
   var mEl = document.getElementById('cd-m');
