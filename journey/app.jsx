@@ -28,14 +28,12 @@ function stepsInLastYear(walks) {
 // Schema: supabase/migrations/20260518000000_journey_page.sql
 function mapWalker(row) {
   const tierNum = parseInt(String(row.tier || "").replace(/[^0-9]/g, ""), 10) || 10;
-  const firstName = (row.holder || "").split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
   const where = row.state
     ? row.city + ", " + row.state
     : (row.city ? row.city + ", " + (row.country || "") : (row.country || "—"));
   const d = row.date ? new Date(row.date + "T00:00:00") : null;
   return {
     name: row.holder || "Walker",
-    handle: "@" + (firstName || "walker"),
     tier: tierNum,
     steps: row.steps || 0,
     where: where,

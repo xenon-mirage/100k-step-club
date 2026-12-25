@@ -9,8 +9,9 @@
 .log fieldset { border: 0; min-width: 0; }
 .log [hidden] { display: none; }
 .log .form-label { font-size: .86rem; margin-bottom: .55rem; }
+.log .form, .log .form-input { scroll-margin-top: 6rem; }
 
-.log-how, .log-foot, .log-else, .log .form-helper { text-wrap: balance; }
+.log-how, .log-foot, .log-else { text-wrap: balance; }
 
 /* The number */
 .log-steps {
@@ -87,13 +88,13 @@
 .log input[type="date"] { min-height: 50px; color-scheme: dark; }
 
 /* How long */
-.log-time { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-.log-time span { display: flex; align-items: center; gap: .6rem; }
-.log-time input { width: 4.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.log-time { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; }
+.log-time span { display: flex; align-items: center; gap: .5rem; }
+.log-time input { width: 3.6rem; padding-inline: .4rem; text-align: center; font-variant-numeric: tabular-nums; }
 .log-time label { font-size: .92rem; color: var(--text-mid); }
 
 .log .form-input[aria-invalid="true"] { border-color: #ef4444; }
-.log .form-error { color: #ff7a6b; }
+.log .form-error { margin-top: .6rem; text-align: left; color: #ff7a6b; }
 .log-how { text-align: center; margin-top: 1rem; }
 
 /* After: it's written, now they send it */
@@ -112,7 +113,7 @@
 #log-sent .form-helper { font-size: .84rem; margin-bottom: 0; margin-top: .8rem; }
 
 .log-letter {
-  margin: 1.1rem 0 1.3rem;
+  margin: 0;
   padding: 1rem 1.1rem;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -125,9 +126,15 @@
   overflow-wrap: anywhere;
 }
 
-#log-sent .log-else { margin: 1.6rem 0 .7rem; text-align: center; font-size: .92rem; }
-.log-ways { display: grid; gap: .6rem; }
+#log-sent .log-else { margin: 1.2rem 0 .7rem; text-align: center; font-size: .92rem; }
+.log-ways { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .6rem; }
+.log-says { margin: 1.6rem 0 .6rem; font: 700 .95rem var(--display); }
 .log-ways .btn, #log-sent .btn--full { width: 100%; max-width: none; min-width: 0; }
+.log-ways .btn { padding-inline: .5rem; white-space: nowrap; }
+
+/* Gmail's web page can't start an email on a phone, so that button is for laptops */
+.log-laptop { display: none; }
+@media (hover: hover) and (pointer: fine) { .log-laptop { display: inline-flex; } }
 
 .log-back {
   display: block;
@@ -145,11 +152,12 @@
 
 .log-noscript, .log-foot {
   max-width: 440px;
-  margin: 1.6rem auto 0;
+  margin: 1.6rem auto;
   text-align: center;
   color: var(--text-mid);
   font-size: .95rem;
 }
 
+.log-foot { margin-bottom: 0; }
 .log-foot + .log-foot { margin-top: .5rem; }
 .log .btn--full { max-width: none; }

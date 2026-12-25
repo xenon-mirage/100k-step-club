@@ -352,7 +352,7 @@ function VerifiedGallery({ verified }) {
       </div>
 
       <div className="verified">
-        {list.map((v, i) => <VerifiedCard key={v.handle + i} v={v} />)}
+        {list.map((v, i) => <VerifiedCard key={v.name + i} v={v} />)}
       </div>
 
       <div className="verified-foot">
@@ -380,7 +380,6 @@ function VerifiedCard({ v }) {
           </span>
         </div>
         <div className="sub">
-          <span>{v.handle}</span><span className="dot"></span>
           <span>{v.where}</span><span className="dot"></span>
           <span>{v.date}</span>
         </div>

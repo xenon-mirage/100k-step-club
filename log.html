@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Log my steps · 100K Step Club</title>
-  <meta name="description" content="One number, before midnight. Your phone's own count is fine.">
+  <meta name="description" content="One number and a screenshot. Your phone's own count is fine.">
   <meta property="og:title" content="Log my steps · 100K Step Club">
-  <meta property="og:description" content="One number, before midnight. Your phone's own count is fine.">
+  <meta property="og:description" content="One number and a screenshot. Your phone's own count is fine.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.100kstepclub.com/img/share.jpg?v=1">
   <meta property="og:image:width" content="1200">
@@ -72,10 +72,11 @@
   <section class="section log">
     <div class="container">
 
+      <noscript><style>#log-form { display: none; }</style><p class="log-noscript">This form needs JavaScript. Or skip it and email me your number, the day and a screenshot: <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a></p></noscript>
       <form class="form v" id="log-form" novalidate>
         <div class="form-group">
           <label for="steps" class="form-label">Steps</label>
-          <input type="text" id="steps" class="form-input log-steps" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="21,480" aria-describedby="steps-say">
+          <input type="text" id="steps" class="form-input log-steps" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="steps-say">
           <p class="log-say" id="steps-say" aria-live="polite">Check your phone. Don't round it.</p>
         </div>
 
@@ -94,7 +95,7 @@
 
         <div class="form-group">
           <label for="name" class="form-label">Your name</label>
-          <input type="text" id="name" class="form-input" autocomplete="name" maxlength="60" placeholder="First name, last initial">
+          <input type="text" id="name" class="form-input" autocomplete="given-name" maxlength="60" placeholder="First name, last initial">
         </div>
 
         <fieldset class="form-group" id="board-ask">
@@ -103,12 +104,13 @@
             <label><input type="radio" name="board" id="board-yes" value="yes" checked><span>Yes, light up my city</span></label>
             <label><input type="radio" name="board" id="board-no" value="no"><span>No, just telling you</span></label>
           </div>
+          <p class="form-helper" id="board-note">Your name, city, time and steps go on a page anyone can see.</p>
         </fieldset>
 
         <div id="board-fields">
           <div class="form-group">
             <label for="city" class="form-label">Which city?</label>
-            <input type="text" id="city" class="form-input" autocomplete="off" maxlength="80" placeholder="Halifax, Canada">
+            <input type="text" id="city" class="form-input" autocomplete="off" maxlength="80" placeholder="Halifax, Nova Scotia, Canada">
           </div>
           <fieldset class="form-group">
             <legend class="form-label">How long did it take?</legend>
@@ -116,7 +118,7 @@
               <span><input type="text" id="hours" class="form-input" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="5"><label for="hours">hours</label></span>
               <span><input type="text" id="minutes" class="form-input" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="20"><label for="minutes">minutes</label></span>
             </div>
-            <p class="form-helper">First step to last step, breaks and all. The fastest in each city holds the title. Not sure? Leave it.</p>
+            <p class="form-helper">First step to last step, breaks and all. A best guess is fine. The fastest in each city holds the title.</p>
           </fieldset>
         </div>
 
@@ -127,27 +129,27 @@
 
         <button type="submit" class="btn btn-p btn--full"><span>Log my steps</span></button>
         <p class="form-error" id="log-error" role="alert" hidden></p>
-        <p class="form-helper log-how">This opens an email to me with all of it filled in. You press send. Nothing's saved on this site.</p>
+        <p class="form-helper log-how">This opens an email to me with all of it filled in. You press send.</p>
       </form>
 
       <div class="form v" id="log-sent" hidden>
         <h2 class="log-title" id="sent-title" tabindex="-1">Now press send.</h2>
-        <p>Your email should be open, with this in it.</p>
-        <p id="sent-shot"><strong>Add your screenshot first,</strong> with the steps and the date showing. No screenshot, no spot on the board.</p>
-        <pre class="log-letter" id="sent-letter"></pre>
+        <p>Your email should be open, with all of it filled in. <strong>It isn't logged until you send it.</strong></p>
+        <p id="sent-shot">Add your screenshot first, with the steps and the date showing. No screenshot, no spot on the board.</p>
         <a class="btn btn-p btn--full" id="open-mail" href="mailto:graeme@100kstepclub.com"><span>Open the email again</span></a>
         <p class="log-else">Nothing opened? Get it to me another way.</p>
         <div class="log-ways">
           <button type="button" class="btn btn-s" id="copy-letter">Copy it</button>
-          <a class="btn btn-s" id="open-gmail" href="https://mail.google.com" target="_blank" rel="noopener">Open it in Gmail</a>
-          <a class="btn btn-s" id="open-whatsapp" href="https://wa.me" target="_blank" rel="noopener">Send it on WhatsApp</a>
+          <a class="btn btn-s" id="open-whatsapp" href="https://wa.me" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-s log-laptop" id="open-gmail" href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a>
         </div>
         <p class="form-helper" id="copy-said" role="status"></p>
-        <p class="form-helper">It all comes to me, at <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a>. WhatsApp only works if you've got my number. I check every walk myself, so give me a day.</p>
+        <p class="form-helper">It comes to me at <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a>. WhatsApp only works if you've got my number.</p>
+        <h3 class="log-says">What it says</h3>
+        <pre class="log-letter" id="sent-letter"></pre>
+        <p class="form-helper">I check every walk myself, so give me a day.</p>
         <button type="button" class="log-back" id="log-again">Change something</button>
       </div>
-
-      <noscript><p class="log-noscript">This form needs JavaScript. Or skip it and email me your number, the day and a screenshot: <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a></p></noscript>
 
       <p class="log-foot">Steps count from midnight to midnight, where you are. <a href="/tiers.html#rules" class="xlink">The rules</a></p>
       <p class="log-foot">Still out there? <a href="/safety" class="xlink">Get home first.</a></p>

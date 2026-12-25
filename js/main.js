@@ -673,7 +673,8 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       form.hidden = true;
       readyToShare(tier);
       successEl.hidden = false;
-      successEl.focus();
+      successEl.querySelector('.form-success-msg').focus({ preventScroll: true });
+      successEl.scrollIntoView({ block: 'start' });
       if (typeof countPage === 'function') countPage('/signed-up');
     } catch (err) {
       showError('Signups are briefly unavailable. Please try again soon.');

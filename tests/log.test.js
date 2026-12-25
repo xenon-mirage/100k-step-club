@@ -7,7 +7,7 @@ const RAW = { steps: '21,480', day: '2027-01-04', name: 'Morgana C.', crew: '', 
 const walk = (change) => Log.check({ ...RAW, ...change }, NOW);
 
 test('a step count reads the way people type it, and nothing else does', function () {
-  [['21480', 21480], ['21,480', 21480], ['21 480', 21480], ['21.480', 21480], ['21480 steps', 21480], [' 9999 ', 9999]].forEach(function (p) { assert.equal(Log.readSteps(p[0]), p[1], p[0]); });
+  [['21480', 21480], ['21,480', 21480], ['21 480', 21480], ['21.480', 21480], ['21480 steps', 21480], [' 9999 ', 9999], ['２１４８０', 21480], ['٢١٬٤٨٠', 21480], ['٢١٤٨٠', 21480], ['۲۱۴۸۰', 21480], ['२१४८०', 21480], ['২১৪৮০', 21480]].forEach(function (p) { assert.equal(Log.readSteps(p[0]), p[1], p[0]); });
   ['', 'lots', '-5000', '21k', '1e5', null, undefined, '12345678901'].forEach(function (t) { assert.equal(Log.readSteps(t), null, String(t)); });
 });
 
@@ -39,11 +39,18 @@ test('keeping your name off the board needs no city, time or screenshot', functi
   ['City:', 'Time:', 'Screenshot'].forEach(function (word) { assert.ok(!letter.body.includes(word), word); });
 });
 
-test('an unknown time is fine, and an impossible one is not', function () {
-  assert.ok(Log.letter(walk({ hours: '', minutes: '' }).walk).body.includes('Time: not sure'));
-  assert.ok(Log.letter(walk({ hours: '17', minutes: '' }).walk).body.includes('Time: 17h 00m'));
-  ['25', 'x', '-1'].forEach(function (h) { assert.equal(walk({ hours: h }).field, 'hours', h); });
-  assert.equal(walk({ minutes: '75' }).field, 'hours');
+test('the board needs a time, and reads one however it is given', function () {
+  [['17', '', '17h 00m'], ['', '90', '1h 30m'], ['5', '20', '5h 20m'], ['٥', '２０', '5h 20m'], ['24', '', '24h 00m']].forEach(function (t) {
+    assert.ok(Log.letter(walk({ hours: t[0], minutes: t[1] }).walk).body.includes('Time: ' + t[2]), t.join(':'));
+  });
+  assert.match(walk({ hours: '', minutes: '' }).error, /best guess is fine/);
+  [['25', ''], ['x', ''], ['-1', ''], ['0', '0']].forEach(function (t) { assert.equal(walk({ hours: t[0], minutes: t[1] }).field, 'hours', t.join(':')); });
+});
+
+test('under 10,000 there is no board, so the email does not answer for them', function () {
+  const letter = Log.letter(walk({ steps: '8,200', board: false }).walk);
+  assert.ok(letter.body.includes('Tier: under 10,000'));
+  assert.ok(!letter.body.includes('Claim Board'));
 });
 
 test('it asks for what is missing, one thing at a time', function () {
@@ -54,7 +61,7 @@ test('it asks for what is missing, one thing at a time', function () {
   assert.equal(walk({ day: '2027-01-05' }).field, 'date', 'a day that has not happened');
   assert.equal(walk({ name: '   ' }).field, 'name');
   assert.equal(walk({ city: '' }).field, 'city');
-  assert.equal(walk({ steps: '8000' }).field, 'board');
+  assert.equal(walk({ steps: '8000' }).field, 'steps');
   assert.ok(walk({ steps: '8000', board: false }).walk);
 });
 

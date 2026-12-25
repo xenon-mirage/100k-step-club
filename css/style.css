@@ -536,8 +536,8 @@ a { color: inherit; }
   line-height: .98;
   letter-spacing: -.03em;
   max-width: 12ch;
-  margin: 0 auto -.12em;
-  padding-bottom: .12em;   /* room for the tail of the g in midnight */
+  margin: 0 auto -.16em;
+  padding-bottom: .16em;   /* room for the tail of the g in midnight */
   background: linear-gradient(135deg, var(--fire), var(--fire-hot), var(--fire-mid), var(--fire));
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -1185,6 +1185,7 @@ a { color: inherit; }
 }
 
 .form-success {
+  scroll-margin-top: 3rem;
   max-width: 440px;
   margin: 0 auto;
   text-align: center;
@@ -1208,6 +1209,7 @@ a { color: inherit; }
 }
 
 .form-success p { text-wrap: balance; }
+.form-success-msg { outline: none; }
 
 .share-row {
   display: flex;
