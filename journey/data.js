@@ -175,32 +175,34 @@ window.MILESTONES = [
   { id: 148,name: "The Sun",                    steps: 187_000_000_000, phase: 10, eq: "149,600,000 km",       blurb: "We walked to the sun. 93 million miles. Every step verified. Every step earned. Together.", marker: true, planet: "sun", duo: "The Sunlight Mark" },
 ];
 
-// Recent verified walks — placeholder community data.
-// Avatars are colored initials; the gallery treats each as a celebration card.
-// Real verified walks (snapshot 2026-06-11, newest first) — fallback when
-// v_recent_walkers (30-day window) is empty or unreachable.
+// Every verified walk on 2026-12-25, newest first. All real. The page asks the
+// database for the live list and only shows this one if that fails.
 window.VERIFIED = [
-  { name: "Vlad M.", handle: "@vlad", tier: 25, steps: 30910, where: "Vancouver, British Columbia", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Jaclyn L.", handle: "@jaclyn", tier: 10, steps: 17937, where: "Vancouver, British Columbia", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Jason R.", handle: "@jason", tier: 25, steps: 26643, where: "San Francisco, California", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Brendan K.", handle: "@brendan", tier: 10, steps: 12309, where: "Toronto, Ontario", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Zane K.", handle: "@zane", tier: 25, steps: 26554, where: "Vancouver, British Columbia", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100540, where: "Toronto, Ontario", date: "May 2, 2026", first: false, streak: 1 },
-  { name: "Milda S.", handle: "@milda", tier: 25, steps: 30261, where: "Pleasanton, California", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Matt O.", handle: "@matt", tier: 25, steps: 30261, where: "Pleasanton, California", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Dylan P.", handle: "@dylan", tier: 35, steps: 35987, where: "Accra, Ghana", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Morgana C.", handle: "@morgana", tier: 25, steps: 33423, where: "Toronto, Ontario", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Nicole L.", handle: "@nicole", tier: 25, steps: 25661, where: "San Francisco, California", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Aqsa M.", handle: "@aqsa", tier: 10, steps: 10520, where: "Toronto, Ontario", date: "May 2, 2026", first: true, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Toronto, Ontario", date: "Apr 18, 2026", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Palm Springs, California", date: "Dec 23, 2024", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 25, steps: 25000, where: "Rome, Italy", date: "Jun 7, 2024", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100000, where: "Toronto, Ontario", date: "May 20, 2024", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Taipei, Taiwan", date: "Nov 10, 2023", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100000, where: "Kyoto, Japan", date: "Oct 11, 2023", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "New York, New York", date: "Jun 5, 2022", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 75, steps: 75000, where: "Tokyo, Japan", date: "Feb 22, 2020", first: false, streak: 1 },
-  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Kyoto, Japan", date: "Oct 14, 2019", first: false, streak: 1 }
+  { name: "Adrian", handle: "@adrian", tier: 75, steps: 75058, where: "Madrid, Spain", date: "Oct 16, 2026", day: "2026-10-16", first: true, streak: 1 },
+  { name: "Pablo", handle: "@pablo", tier: 100, steps: 112000, where: "Madrid, Spain", date: "Oct 16, 2026", day: "2026-10-16", first: true, streak: 1 },
+  { name: "Brendan K.", handle: "@brendan", tier: 10, steps: 12309, where: "Toronto, Ontario", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Aqsa M.", handle: "@aqsa", tier: 10, steps: 10520, where: "Toronto, Ontario", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Jaclyn L.", handle: "@jaclyn", tier: 10, steps: 17937, where: "Vancouver, British Columbia", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Andrew M.", handle: "@andrew", tier: 10, steps: 22877, where: "Brooklyn, New York", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Sam P.", handle: "@sam", tier: 10, steps: 22523, where: "Brooklyn, New York", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Nicole L.", handle: "@nicole", tier: 25, steps: 25661, where: "San Francisco, California", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Vlad M.", handle: "@vlad", tier: 25, steps: 30910, where: "Vancouver, British Columbia", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Jason R.", handle: "@jason", tier: 25, steps: 26643, where: "San Francisco, California", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Zane K.", handle: "@zane", tier: 25, steps: 26554, where: "Vancouver, British Columbia", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Morgana C.", handle: "@morgana", tier: 25, steps: 33423, where: "Toronto, Ontario", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Milda S.", handle: "@milda", tier: 25, steps: 30261, where: "Pleasanton, California", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Matt O.", handle: "@matt", tier: 25, steps: 30261, where: "Pleasanton, California", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Dylan P.", handle: "@dylan", tier: 35, steps: 35987, where: "Accra, Ghana", date: "May 2, 2026", day: "2026-05-02", first: true, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100540, where: "Toronto, Ontario", date: "May 2, 2026", day: "2026-05-02", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Toronto, Ontario", date: "Apr 18, 2026", day: "2026-04-18", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Palm Springs, California", date: "Dec 23, 2024", day: "2024-12-23", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 25, steps: 25000, where: "Rome, Italy", date: "Jun 7, 2024", day: "2024-06-07", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100000, where: "Toronto, Ontario", date: "May 20, 2024", day: "2024-05-20", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Taipei, Taiwan", date: "Nov 10, 2023", day: "2023-11-10", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 100, steps: 100000, where: "Kyoto, Japan", date: "Oct 11, 2023", day: "2023-10-11", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "New York, New York", date: "Jun 5, 2022", day: "2022-06-05", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 75, steps: 75000, where: "Tokyo, Japan", date: "Feb 22, 2020", day: "2020-02-22", first: false, streak: 1 },
+  { name: "Graeme N.", handle: "@graeme", tier: 50, steps: 50000, where: "Kyoto, Japan", date: "Oct 14, 2019", day: "2019-10-14", first: true, streak: 1 }
 ];
 
 window.TIER_INFO = {

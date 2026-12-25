@@ -3,41 +3,46 @@
    Live data from the same Supabase views that power the claim
    board (v_city_claims_all + get_leaderboard_signup_only),
    plus per-country aggregation for the map hover cards.
-   SEED holds a real snapshot (2026-06-11) as the offline fallback;
+   SEED holds a real snapshot (2026-12-25) as the offline fallback;
    loadLiveData() replaces it with fresh data before the index builds.
    ============================================================ */
 
 const SEED = {
-  // Real snapshot of the live database, 2026-06-11. The page still fetches
-  // live data on every load — this is only the offline/slow-network fallback.
+  // A real snapshot of the live database, 2026-12-25. The page still fetches
+  // live data on every load, so this only shows when that fails or takes too long.
   claims: [
-    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "50K", holder: "Graeme N.", time_seconds: 66720, date: "2019-10-14" },
-    { city: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, tier: "75K", holder: "Graeme N.", time_seconds: 86100, date: "2020-02-22" },
-    { city: "New York", country: "United States", state: "New York", lat: 40.71, lon: -74.01, tier: "50K", holder: "Graeme N.", time_seconds: 31980, date: "2022-06-05" },
-    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "100K", holder: "Graeme N.", time_seconds: 53580, date: "2023-10-11" },
-    { city: "Taipei", country: "Taiwan", lat: 25.03, lon: 121.57, tier: "50K", holder: "Graeme N.", time_seconds: 31260, date: "2023-11-10" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", time_seconds: 57960, date: "2024-05-20" },
-    { city: "Rome", country: "Italy", lat: 41.9, lon: 12.5, tier: "25K", holder: "Graeme N.", time_seconds: 30060, date: "2024-06-07" },
-    { city: "Palm Springs", country: "United States", state: "California", lat: 33.83, lon: -116.55, tier: "50K", holder: "Graeme N.", time_seconds: 30120, date: "2024-12-23" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "50K", holder: "Graeme N.", time_seconds: 30420, date: "2026-04-18" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Brendan K.", time_seconds: 4500, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Aqsa M.", time_seconds: 9000, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "10K", holder: "Jaclyn L.", time_seconds: 10800, date: "2026-05-02" },
-    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Nicole L.", time_seconds: 16740, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Vlad M.", time_seconds: 37800, date: "2026-05-02" },
-    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Jason R.", time_seconds: 43260, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Zane K.", time_seconds: 43380, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "25K", holder: "Morgana C.", time_seconds: 47820, date: "2026-05-02" },
-    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.8747, tier: "25K", holder: "Milda S.", time_seconds: 50460, date: "2026-05-02" },
-    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.8747, tier: "25K", holder: "Matt O.", time_seconds: 50520, date: "2026-05-02" },
-    { city: "Accra", country: "Ghana", lat: 5.6, lon: -0.19, tier: "35K", holder: "Dylan P.", time_seconds: 51780, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", time_seconds: 62040, date: "2026-05-02" }
+    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 66720, date: "2019-10-14" },
+    { city: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, tier: "75K", holder: "Graeme N.", steps: 75000, time_seconds: 86100, date: "2020-02-22" },
+    { city: "New York", country: "United States", state: "New York", lat: 40.71, lon: -74.01, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 31980, date: "2022-06-05" },
+    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "100K", holder: "Graeme N.", steps: 100000, time_seconds: 53580, date: "2023-10-11" },
+    { city: "Taipei", country: "Taiwan", lat: 25.03, lon: 121.57, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 31260, date: "2023-11-10" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", steps: 100000, time_seconds: 57960, date: "2024-05-20" },
+    { city: "Rome", country: "Italy", lat: 41.9, lon: 12.5, tier: "25K", holder: "Graeme N.", steps: 25000, time_seconds: 30060, date: "2024-06-07" },
+    { city: "Palm Springs", country: "United States", state: "California", lat: 33.83, lon: -116.55, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 30120, date: "2024-12-23" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 30420, date: "2026-04-18" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Brendan K.", steps: 12309, time_seconds: 4500, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Aqsa M.", steps: 10520, time_seconds: 9000, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "10K", holder: "Jaclyn L.", steps: 17937, time_seconds: 10800, date: "2026-05-02" },
+    { city: "Brooklyn", country: "United States", state: "New York", lat: 40.6782, lon: -73.9442, tier: "10K", holder: "Andrew M.", steps: 22877, time_seconds: 12900, date: "2026-05-02" },
+    { city: "Brooklyn", country: "United States", state: "New York", lat: 40.6782, lon: -73.9442, tier: "10K", holder: "Sam P.", steps: 22523, time_seconds: 12900, date: "2026-05-02" },
+    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Nicole L.", steps: 25661, time_seconds: 16740, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Vlad M.", steps: 30910, time_seconds: 37800, date: "2026-05-02" },
+    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Jason R.", steps: 26643, time_seconds: 43260, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Zane K.", steps: 26554, time_seconds: 43380, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "25K", holder: "Morgana C.", steps: 33423, time_seconds: 47820, date: "2026-05-02" },
+    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.875, tier: "25K", holder: "Milda S.", steps: 30261, time_seconds: 50460, date: "2026-05-02" },
+    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.875, tier: "25K", holder: "Matt O.", steps: 30261, time_seconds: 50520, date: "2026-05-02" },
+    { city: "Accra", country: "Ghana", lat: 5.6, lon: -0.19, tier: "35K", holder: "Dylan P.", steps: 35987, time_seconds: 51780, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", steps: 100540, time_seconds: 62040, date: "2026-05-02" },
+    { city: "Madrid", country: "Spain", lat: 40.42, lon: -3.7, tier: "75K", holder: "Adrian", steps: 75058, time_seconds: 46920, date: "2026-10-16" },
+    { city: "Madrid", country: "Spain", lat: 40.42, lon: -3.7, tier: "100K", holder: "Pablo", steps: 112000, time_seconds: 61200, date: "2026-10-16" }
   ],
   signup_only: [
     { city: "Calgary", country: "Canada", state: "Alberta", lat: 51.05, lon: -114.07 },
     { city: "Halifax", country: "Canada", state: "Nova Scotia", lat: 44.65, lon: -63.58 },
-    { city: "London", country: "United Kingdom", lat: 51.51, lon: -0.13 },
-    { city: "Montreal", country: "Canada", state: "Quebec", lat: 45.5, lon: -73.57 }
+    { city: "Montreal", country: "Canada", state: "Quebec", lat: 45.5, lon: -73.57 },
+    { city: "Stockholm", country: "Sweden", lat: 59.33, lon: 18.07 },
+    { city: "London", country: "United Kingdom", lat: 51.51, lon: -0.13 }
   ]
 };
 
@@ -53,11 +58,15 @@ async function loadLiveData() {
     const timeout = new Promise(resolve => setTimeout(() => resolve(null), 6000));
     const fetchAll = Promise.all([
       sb.from('v_city_claims_all').select('*'),
-      sb.rpc('get_leaderboard_signup_only')
-    ]).then(([claimsRes, signupRes]) => {
+      sb.rpc('get_leaderboard_signup_only'),
+      sb.from('claims').select('holder, tier, date, steps, cities(city, state, country)').eq('verified', true)
+    ]).then(([claimsRes, signupRes, stepsRes]) => {
       if (claimsRes.error) throw claimsRes.error;
       if (signupRes.error) throw signupRes.error;
-      return { claims: claimsRes.data || [], signup_only: signupRes.data || [] };
+      // The view leaves out how many steps each walk really was. Add them back.
+      const id = (c, w) => [w.city, w.state || '', w.country, c.tier, c.holder, c.date].join('||');
+      const walked = new Map((stepsRes.data || []).filter(r => r.cities).map(r => [id(r, r.cities), r.steps]));
+      return { claims: (claimsRes.data || []).map(c => ({ ...c, steps: walked.get(id(c, c)) })), signup_only: signupRes.data || [] };
     });
     return await Promise.race([fetchAll, timeout]);
   } catch (e) {
@@ -87,6 +96,11 @@ const COUNTRY_NAME_MAP = {
 function normalizeCountryName(name) { return COUNTRY_NAME_MAP[name] || name; }
 
 /* ---------- formatting ---------- */
+// Names and cities are other people's typing. They go through here before they
+// go into the page, so a pasted tag shows up as text and does nothing.
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+}
 function fmtTime(sec) {
   const h = Math.floor(sec / 3600);
   const m = Math.floor((sec % 3600) / 60);
@@ -134,7 +148,7 @@ function buildIndex(data) {
   });
 
   const claimedCities = Array.from(cities.values()).filter(c => Object.keys(c.claims).length > 0).length;
-  const totalWalkers  = data.claims.length;
+  const totalWalkers  = new Set(data.claims.map(c => c.holder)).size; // people, not walks
   const countryCount  = countries.size;
   const claimedCountries = Array.from(countries.values()).filter(c => c.dominantTier).length;
 
@@ -144,14 +158,14 @@ function buildIndex(data) {
 
 /* ---------- per-country aggregation for hover cards ---------- */
 function aggregateCountry(co) {
-  let walkers = 0, steps = 0, fastest = null, recent = null, topCity = null, topPrestige = -1, fastestForTop = Infinity;
-  const tiersHeld = new Set();
+  let steps = 0, fastest = null, recent = null, topCity = null, topPrestige = -1, fastestForTop = Infinity;
+  const tiersHeld = new Set(), people = new Set();
   co.cities.forEach(ct => {
     Object.keys(ct.claims).forEach(tier => {
       tiersHeld.add(tier);
       ct.claims[tier].forEach(cl => {
-        walkers++;
-        steps += (TIER_STEPS[tier] || 0);
+        people.add(cl.holder);
+        steps += cl.steps || TIER_STEPS[tier] || 0;
         if (fastest == null || cl.time_seconds < fastest.time_seconds) fastest = { ...cl, city: ct.city };
         if (recent == null || cl.date > recent.date) recent = { ...cl, city: ct.city };
         const p = TIER_PRESTIGE[tier];
@@ -163,7 +177,7 @@ function aggregateCountry(co) {
     });
   });
   return {
-    walkers, steps, fastest, recent, topCity,
+    walkers: people.size, steps, fastest, recent, topCity,
     tiersHeld: TIER_ORDER.filter(t => tiersHeld.has(t)),
     grandSlam: TIER_ORDER.every(t => tiersHeld.has(t)),
     claimed: co.claimed, members: co.members
@@ -179,11 +193,11 @@ function cityHighestTier(ct) {
 /* total steps walked in a city (sum of every verified claim) */
 function citySteps(ct) {
   let s = 0;
-  Object.keys(ct.claims).forEach(t => { s += (TIER_STEPS[t] || 0) * ct.claims[t].length; });
+  Object.keys(ct.claims).forEach(t => ct.claims[t].forEach(cl => { s += cl.steps || TIER_STEPS[t] || 0; }));
   return s;
 }
 function cityWalkers(ct) {
-  return Object.values(ct.claims).reduce((s, arr) => s + arr.length, 0);
+  return new Set(Object.values(ct.claims).flat().map(cl => cl.holder)).size;
 }
 
 /* big-number formatting — full commas, with a compact variant for tight UI */

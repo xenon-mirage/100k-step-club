@@ -309,8 +309,8 @@ function Journey({ currentSteps, density }) {
           The day this counter reads 187,000,000,000 will be one of the most extraordinary
           collective achievements in the history of endurance.</p>
         <div className="cta-row" style={{ margin: "32px auto 0" }}>
-          <button className="btn btn-primary">Join the club</button>
-          <button className="btn btn-secondary">Log a verified day</button>
+          <a className="btn btn-primary" href="/#signup" style={{ textDecoration: "none" }}>Join the club</a>
+          <a className="btn btn-secondary" href="/log" style={{ textDecoration: "none" }}>Log my steps</a>
         </div>
       </div>
     </div>

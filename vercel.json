@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/log", "destination": "/log.html" },
+    { "source": "/safety", "destination": "/safety.html" },
     { "source": "/support", "destination": "/support.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },

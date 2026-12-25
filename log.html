@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Log my steps · 100K Step Club</title>
+  <meta name="description" content="One number, before midnight. Your phone's own count is fine.">
+  <meta property="og:title" content="Log my steps · 100K Step Club">
+  <meta property="og:description" content="One number, before midnight. Your phone's own count is fine.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.100kstepclub.com/img/share.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The 100K badge, and a question: Can you walk 100,000 steps before midnight?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.100kstepclub.com/log">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <meta name="theme-color" content="#050507">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/legal.css?v=2">
+  <link rel="stylesheet" href="/css/log.css?v=1">
+  <script src="/js/count.js?v=1" defer></script>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="grain"></div>
+<div class="page">
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <a href="/" class="nav-brand">
+      <span class="nav-mark"><span>100K</span></span>
+      Step Club
+    </a>
+    <div class="nav-right">
+      <a href="/tiers.html" class="nav-link">Tiers</a>
+      <a href="/journey/" class="nav-link">Journey</a>
+      <a href="/leaderboard.html" class="nav-link">Claim Board</a>
+      <a href="/sun.html" class="nav-link">To the Sun</a>
+      <a href="/log" class="nav-link" aria-current="page">Log my steps</a>
+      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <a href="/#signup" class="nav-cta">Sign Up</a>
+    </div>
+  </nav>
+  <div class="nav-menu" id="nav-menu">
+    <a href="/log" aria-current="page">Log my steps</a>
+    <a href="/tiers.html">Tiers</a>
+    <a href="/journey/">Journey</a>
+    <a href="/leaderboard.html">Claim Board</a>
+    <a href="/sun.html">Walk to the Sun</a>
+    <a href="/safety">Safety</a>
+  </div>
+
+  <main>
+  <!-- ===== HEADER ===== -->
+  <header class="legal-hero">
+    <p class="eyebrow v">Log my steps</p>
+    <h1 class="section-title v">How many today?</h1>
+    <p class="legal-sub">Your phone's own count is fine. So is Strava, Garmin, Fitbit, Apple Health or Samsung Health.</p>
+  </header>
+
+  <!-- ===== THE FORM ===== -->
+  <section class="section log">
+    <div class="container">
+
+      <form class="form v" id="log-form" novalidate>
+        <div class="form-group">
+          <label for="steps" class="form-label">Steps</label>
+          <input type="text" id="steps" class="form-input log-steps" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="21,480" aria-describedby="steps-say">
+          <p class="log-say" id="steps-say" aria-live="polite">Check your phone. Don't round it.</p>
+        </div>
+
+        <fieldset class="form-group">
+          <legend class="form-label">Which day?</legend>
+          <div class="log-pick">
+            <label><input type="radio" name="day" id="day-today" checked><span>Today <small></small></span></label>
+            <label><input type="radio" name="day" id="day-yesterday"><span>Yesterday <small></small></span></label>
+            <label><input type="radio" name="day" id="day-other" value="other"><span>Another day</span></label>
+          </div>
+          <div id="other-day" class="log-more" hidden>
+            <label for="date" class="form-label">The date</label>
+            <input type="date" id="date" class="form-input" min="2019-01-01">
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="name" class="form-label">Your name</label>
+          <input type="text" id="name" class="form-input" autocomplete="name" maxlength="60" placeholder="First name, last initial">
+        </div>
+
+        <fieldset class="form-group" id="board-ask">
+          <legend class="form-label">Put it on the Claim Board?</legend>
+          <div class="log-pick log-pick--two">
+            <label><input type="radio" name="board" id="board-yes" value="yes" checked><span>Yes, light up my city</span></label>
+            <label><input type="radio" name="board" id="board-no" value="no"><span>No, just telling you</span></label>
+          </div>
+        </fieldset>
+
+        <div id="board-fields">
+          <div class="form-group">
+            <label for="city" class="form-label">Which city?</label>
+            <input type="text" id="city" class="form-input" autocomplete="off" maxlength="80" placeholder="Halifax, Canada">
+          </div>
+          <fieldset class="form-group">
+            <legend class="form-label">How long did it take?</legend>
+            <div class="log-time">
+              <span><input type="text" id="hours" class="form-input" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="5"><label for="hours">hours</label></span>
+              <span><input type="text" id="minutes" class="form-input" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="20"><label for="minutes">minutes</label></span>
+            </div>
+            <p class="form-helper">First step to last step, breaks and all. The fastest in each city holds the title. Not sure? Leave it.</p>
+          </fieldset>
+        </div>
+
+        <div class="form-group">
+          <label for="crew" class="form-label">Crew, if you have one</label>
+          <input type="text" id="crew" class="form-input" autocomplete="off" maxlength="40">
+        </div>
+
+        <button type="submit" class="btn btn-p btn--full"><span>Log my steps</span></button>
+        <p class="form-error" id="log-error" role="alert" hidden></p>
+        <p class="form-helper log-how">This opens an email to me with all of it filled in. You press send. Nothing's saved on this site.</p>
+      </form>
+
+      <div class="form v" id="log-sent" hidden>
+        <h2 class="log-title" id="sent-title" tabindex="-1">Now press send.</h2>
+        <p>Your email should be open, with this in it.</p>
+        <p id="sent-shot"><strong>Add your screenshot first,</strong> with the steps and the date showing. No screenshot, no spot on the board.</p>
+        <pre class="log-letter" id="sent-letter"></pre>
+        <a class="btn btn-p btn--full" id="open-mail" href="mailto:graeme@100kstepclub.com"><span>Open the email again</span></a>
+        <p class="log-else">Nothing opened? Get it to me another way.</p>
+        <div class="log-ways">
+          <button type="button" class="btn btn-s" id="copy-letter">Copy it</button>
+          <a class="btn btn-s" id="open-gmail" href="https://mail.google.com" target="_blank" rel="noopener">Open it in Gmail</a>
+          <a class="btn btn-s" id="open-whatsapp" href="https://wa.me" target="_blank" rel="noopener">Send it on WhatsApp</a>
+        </div>
+        <p class="form-helper" id="copy-said" role="status"></p>
+        <p class="form-helper">It all comes to me, at <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a>. WhatsApp only works if you've got my number. I check every walk myself, so give me a day.</p>
+        <button type="button" class="log-back" id="log-again">Change something</button>
+      </div>
+
+      <noscript><p class="log-noscript">This form needs JavaScript. Or skip it and email me your number, the day and a screenshot: <a href="mailto:graeme@100kstepclub.com" class="xlink">graeme@100kstepclub.com</a></p></noscript>
+
+      <p class="log-foot">Steps count from midnight to midnight, where you are. <a href="/tiers.html#rules" class="xlink">The rules</a></p>
+      <p class="log-foot">Still out there? <a href="/safety" class="xlink">Get home first.</a></p>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="f-motto">100,000 steps. One day. Beat Midnight.</p>
+    <div class="f-legal">
+      <a href="/log" aria-current="page">Log my steps</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/safety">Safety</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/privacy">Privacy</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/js/log.js?v=1"></script>
+<script src="/js/main.js?v=20261231"></script>
+</body>
+</html>

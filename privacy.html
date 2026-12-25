@@ -20,8 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=4">
   <link rel="stylesheet" href="/css/legal.css?v=1">
+  <script src="/js/count.js?v=1" defer></script>
 </head>
 <body>
 
@@ -40,15 +41,18 @@
       <a href="/journey/" class="nav-link">Journey</a>
       <a href="/leaderboard.html" class="nav-link">Claim Board</a>
       <a href="/sun.html" class="nav-link">To the Sun</a>
+      <a href="/log" class="nav-link">Log my steps</a>
       <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <a href="/#signup" class="nav-cta">Sign Up</a>
     </div>
   </nav>
   <div class="nav-menu" id="nav-menu">
+    <a href="/log">Log my steps</a>
     <a href="/tiers.html">Tiers</a>
     <a href="/journey/">Journey</a>
     <a href="/leaderboard.html">Claim Board</a>
     <a href="/sun.html">Walk to the Sun</a>
+    <a href="/safety">Safety</a>
   </div>
 
   <!-- ===== HEADER ===== -->
@@ -56,7 +60,7 @@
     <p class="eyebrow v">Privacy Policy</p>
     <h1 class="section-title v">Your data, plainly.</h1>
     <p class="legal-meta">
-      Updated November 9, 2026 &middot; 100K Step Club, Toronto, Canada<br>
+      Updated December 25, 2026 &middot; 100K Step Club, Toronto, Canada<br>
       Questions or requests: <a href="mailto:graeme@100kstepclub.com">graeme@100kstepclub.com</a>
     </p>
   </header>
@@ -80,6 +84,8 @@
         <li><strong>Preferences on your device.</strong> Your Crew race selection and records of fire already shown are stored separately for each account on your device. They survive ordinary sign-out so your selection remains and old fire does not replay when you return. Removing your account clears these records on that device. The Crew filter changes only your view, not your friendships or access to step information.</li>
         <li><strong>Notification settings and device registration.</strong> If you opt in, we store a device push token, platform, timezone, registration timestamps, and your preferences (which tier crossings you want to hear about and quiet hours). A data export includes device metadata but replaces the push token itself with <code>[REDACTED]</code>.</li>
         <li><strong>Website signup.</strong> If you join through this website, we collect the first name, email, tier, country, city, and optional newsletter consent you submit. Country and city support the signup view on the Claim Board. The newsletter box is optional and is not pre-selected; only an exact opt-in sends your email to <strong>Loops</strong> for the newsletter signup event.</li>
+        <li><strong>Logging a walk on this website.</strong> The log page writes an email on your own device and saves nothing itself. If you press send, we receive what's in it: your email address, name, steps and date, and, if you want to be on the Claim Board, your city, your time and your screenshot. Your name, city, tier, time, date and steps then appear publicly on this website. Your email address and screenshot do not. Ask us at any time and we'll take them down.</li>
+        <li><strong>Visitor counts.</strong> This website uses <strong>Vercel Web Analytics</strong> to count visits: the page, the site you came from, the country, region and city your connection points to, and your type of browser and device. It sets no cookies, isn't tied to your name or IP address, and can't recognise you from one day to the next.</li>
         <li><strong>Website abuse prevention.</strong> The signup form uses <strong>Cloudflare Turnstile</strong>. Cloudflare processes the verification token and network/device signals, including the request IP address, to distinguish people from automated abuse. Our signup service sends the request IP to Turnstile for verification, but does not store the raw IP. It stores only daily rotating keyed hashes of the IP and email for rate limiting, and deletes those rate records after 48 hours.</li>
         <li><strong>Basic technical data.</strong> Standard app and server logs needed to operate, diagnose, and secure the service (for example, an app version, incident code, error name, and limited error details). We do not intentionally include step totals, friend lists, profile details, or authentication tokens in crash reports.</li>
       </ul>
@@ -91,6 +97,7 @@
         <li>To let friends you have <strong>mutually approved</strong> see each other's current-day steps, and to nudge them when someone crosses a tier.</li>
         <li>To show the current-day friend race, deliver fire, review profile content, and operate block/report safety tools.</li>
         <li>To register website participants, show participating cities, deliver an opted-in newsletter signup, and prevent automated signup abuse.</li>
+        <li>To add walks to the Claim Board, and to count visits to the website so we can see what's working.</li>
         <li>To create your account and keep it secure.</li>
         <li>To diagnose service problems, including the sign-in provider's operational analytics described above. We do not build advertising profiles or use Health records for analytics unrelated to the app's step features.</li>
       </ul>
@@ -106,7 +113,7 @@
       <ul>
         <li>We never <strong>sell</strong> your personal information or your health data.</li>
         <li>We never use your <strong>health data for advertising</strong>.</li>
-        <li>We use service providers to run these features: Supabase for database and server functions, Apple and Google for sign-in, Expo plus Apple/Google for push delivery, Cloudflare for website abuse prevention, and Loops for email only when you opt in. Their processing is subject to their own terms, including the sign-in information described above. We do not send Health step records to advertising services.</li>
+        <li>We use service providers to run these features: Supabase for database and server functions, Apple and Google for sign-in, Expo plus Apple/Google for push delivery, Cloudflare for website abuse prevention, Vercel for website hosting and visitor counts, and Loops for email only when you opt in. Their processing is subject to their own terms, including the sign-in information described above. We do not send Health step records to advertising services.</li>
       </ul>
 
       <h2>Your choices and controls</h2>
@@ -121,7 +128,7 @@
 
       <h2>Data retention</h2>
       <p>A private photo candidate is removed from the review queue when approved, rejected, cancelled, or expired. Its private image bytes are erased at that point; approval publishes the reviewed image at your profile-photo URL. Unreviewed candidates expire after seven days, processed by a daily job. Review status, image identity and timestamps remain while your account is active. Account deletion removes private candidates and their review records along with your published photo.</p>
-      <p>We keep daily totals and other account data while your account is active. Coarsened step snapshots are deleted after eight elapsed days by a daily server-side retention job. Daily rotating website rate-limit hashes are deleted after 48 hours. We keep a website signup while it is needed to manage club participation and related communications; contact us to request access or deletion.</p>
+      <p>We keep daily totals and other account data while your account is active. Coarsened step snapshots are deleted after eight elapsed days by a daily server-side retention job. Daily rotating website rate-limit hashes are deleted after 48 hours. We keep a website signup, and any walk you've logged, while it is needed to manage club participation and related communications; contact us to request access or deletion.</p>
       <p>When you delete your account, we remove associated records from active product systems. To investigate abuse, protect members, and defend against repeat malicious activity, we may retain a restricted moderation-evidence copy of a report and its handling notes for no more than <strong>24 months from the report date</strong>. Account identifiers in that evidence are replaced with one-way pseudonyms; the evidence is not available through the app or normal client API. Report text may still contain information the reporter typed, so access is restricted and the same 24-month maximum applies. The server deletes evidence and handling notes when that period expires.</p>
       <p>Limited copies may remain temporarily in encrypted operational backups until they expire under our provider's routine retention cycle; they are not used for ordinary product access and are restored only for disaster recovery.</p>
 
@@ -173,6 +180,10 @@
     </div>
     <p class="f-motto">100,000 steps. One day. Beat Midnight.</p>
     <div class="f-legal">
+      <a href="/log">Log my steps</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/safety">Safety</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
       <a href="/privacy" aria-current="page">Privacy</a>
       <span class="f-sep" aria-hidden="true">&middot;</span>
       <a href="/terms">Terms</a>
@@ -181,6 +192,6 @@
 
 </div>
 
-<script src="/js/main.js?v=20260926"></script>
+<script src="/js/main.js?v=20261231"></script>
 </body>
 </html>

@@ -18,6 +18,11 @@
     const d = new Date(iso + 'T00:00:00Z');
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   }
+  // Names and cities are other people's typing. They go through here before they
+  // go into the page, so a pasted tag shows up as text and does nothing.
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+  }
   function el(tag, cls, html) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -43,17 +48,12 @@
   /* ---------- Render hero ---------- */
   function renderHero(stats) {
     const strip = document.getElementById('statStrip');
-    const isLive = !!window.__LIVE_DATA_LOADED;
-    // Live data shows real totals. Seed-preview mode pads walker count for narrative.
-    const walkerCount = isLive
-      ? stats.totalWalkers
-      : (state.state === 'pre' ? stats.totalWalkers + 136 : stats.totalWalkers);
     strip.innerHTML =
       '<span class="n">' + stats.claimedCities + '</span> Cities claimed ' +
       '<span class="sep">·</span> ' +
       '<span class="n">' + stats.countryCount + '</span> Countries ' +
       '<span class="sep">·</span> ' +
-      '<span class="n">' + walkerCount + '</span> Walkers';
+      '<span class="n">' + stats.totalWalkers + '</span> Walkers';
 
     const variants = HERO_COPY[state.state];
     const idx = Math.min(state.copyVariant || 0, variants.length - 1);
@@ -81,7 +81,7 @@
       head.type = 'button';
       head.innerHTML = `
         <span class="country-dot" aria-hidden="true"></span>
-        <span class="country-name">${co.country}</span>
+        <span class="country-name">${esc(co.country)}</span>
         <span class="country-frac"><span class="claimed">${co.claimed}</span> Claimed / ${co.members}</span>
         <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       `;
@@ -103,7 +103,7 @@
           sHead.type = 'button';
           sHead.innerHTML = `
             <span class="subdiv-dot" aria-hidden="true"></span>
-            <span class="subdiv-name">${sub.name}</span>
+            <span class="subdiv-name">${esc(sub.name)}</span>
             <span class="subdiv-frac"><span class="claimed">${sub.claimed}</span> Claimed / ${sub.members}</span>
             <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           `;
@@ -144,7 +144,7 @@
 
     head.innerHTML = `
       <span class="city-dot" aria-hidden="true" ${highest ? `data-tier="${highest}"` : ''}></span>
-      <span class="city-name">${ct.city}</span>
+      <span class="city-name">${esc(ct.city)}</span>
       ${highest
         ? `<span class="tier-pill" data-tier="${highest}"><span class="pill-dot"></span>${highest}<span class="pill-name"> · ${TIER_NAMES[highest]}</span></span>`
         : `<span class="city-none">Unclaimed</span>`}
@@ -173,7 +173,7 @@
           <div class="tr-left">
             <div class="tr-label">${tier}</div>
             <div class="tr-name">${TIER_NAMES[tier]}</div>
-            <div class="tr-holder">${leader.holder}</div>
+            <div class="tr-holder">${esc(leader.holder)}</div>
           </div>
           <div class="tr-right">
             <div class="tr-time">${fmtTime(leader.time_seconds)}</div>
@@ -201,7 +201,7 @@
           rankRow.innerHTML = `
             <span class="tr-rank">${idx + 2}</span>
             <div class="tr-left">
-              <div class="tr-holder">${claim.holder}</div>
+              <div class="tr-holder">${esc(claim.holder)}</div>
             </div>
             <div class="tr-right">
               <div class="tr-time">${fmtTime(claim.time_seconds)}</div>
@@ -942,11 +942,11 @@
     if (claimed) {
       const tier = m.userData.tier;
       // find holder
-      const claim = c.claims[tier];
+      const claim = c.claims[tier][0];                    // fastest first
       const tierHex = { "10K": "#FBBF24", "25K": "#60A5FA", "35K": "#10B981", "50K": "#D4602E", "75K": "#7044B8", "100K": "#EEEAE3" };
       tip.querySelector('.tip-meta').innerHTML =
         `<span class="pill-inline" style="color: ${tierHex[tier] || '#EEEAE3'}">${tier}</span>` +
-        `${claim.holder} · ${fmtTime(claim.time_seconds)}`;
+        `${esc(claim.holder)} · ${fmtTime(claim.time_seconds)}`;
     } else {
       tip.querySelector('.tip-meta').textContent = 'Signed up · Unclaimed';
     }
@@ -1073,10 +1073,10 @@
         const highest = tiersHeld[tiersHeld.length - 1];
         const cols = { "10K": "#FBBF24", "25K": "#60A5FA", "35K": "#10B981", "50K": "#D4602E", "75K": "#7044B8", "100K": "#EEEAE3" };
         const r = 3 + TIER_PRESTIGE[highest] * 0.8;
-        const stateAttr = ct.state ? ` data-state="${ct.state.replace(/"/g, '&quot;')}"` : '';
+        const stateAttr = ct.state ? ` data-state="${esc(ct.state)}"` : '';
         svg.insertAdjacentHTML('beforeend',
           `<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${cols[highest]}" opacity="0.18"/>
-           <circle cx="${x}" cy="${y}" r="${r}" fill="${cols[highest]}" style="cursor:pointer" data-country="${ct.country}"${stateAttr} data-city="${ct.city}"/>`);
+           <circle cx="${x}" cy="${y}" r="${r}" fill="${cols[highest]}" style="cursor:pointer" data-country="${esc(ct.country)}"${stateAttr} data-city="${esc(ct.city)}"/>`);
       }
     });
     svg.querySelectorAll('circle[data-city]').forEach(c => {

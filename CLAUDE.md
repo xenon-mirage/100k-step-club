@@ -25,21 +25,39 @@ One shared nav (pill links + mobile Menu) across every page. Decided 2026-06-11
 
 | Page | Job | Live data (anon key, client-side) |
 |------|-----|-----------------------------------|
-| `index.html` | Convert: what is this → tiers → proof → January 4 signup | Proof stats ← `v_step_totals` + `v_city_claims_all`; form → Turnstile-verified `website-signup` Edge endpoint; dropdowns ← `cities` |
+| `index.html` | Convert: what is this → tiers → proof → January 4 signup → tell a friend | Proof stats ← `v_step_totals` + `v_city_claims_all`; form → Turnstile-verified `website-signup` Edge endpoint; dropdowns ← `cities` |
 | `tiers.html` | Tier deep-dive + The Wall (verified names per tier) | Wall ← `v_city_claims_all` |
-| `journey/` | Walk-to-the-Sun live tracker (React via Babel) | Counter ← `v_step_totals`; gallery ← `claims` direct, 60-day window, first-timer flags from full holder history |
+| `log.html` (`/log`) | Log my steps. Writes an email to Graeme in the walker's own mail app, with the screenshot added by them. The site saves nothing | None |
+| `safety.html` (`/safety`) | Get home: ice, cold, heat, going long, when to stop | None |
+| `journey/` | Walk-to-the-Sun live tracker (React via Babel) | Counter ← `v_step_totals`; gallery, first-timers and the pace (steps in the last 12 months) ← every verified row in `claims` |
 | `leaderboard.html` | Claim Board: globe + list + embedded flat world map | `v_city_claims_all` + `get_leaderboard_signup_only` RPC |
 | `world-map.html` | Flat 2D map (D3, Miller/Equal/Mercator) — standalone + iframed into the Claim Board (`?embed=1`, postMessage settings bridge) | Same views as the Claim Board |
 | `sun.html` | 700vh Three.js space-journey visualization (the old landing-page showpiece) | None (scroll-narrative counter) |
 
 Every people-displaying surface has a **real-data fallback** baked in (snapshot
-2026-06-11) — live fetch always wins; the fallback only shows on network failure.
-Never put fictional names in a fallback.
+2026-12-25) — live fetch always wins; the fallback only shows on network failure.
+Never put fictional names in a fallback, and never pad a number. "Walkers" means
+people, not walks. `tests/january-fixes.test.js` checks that every page's stand-in
+is the same list.
+
+**Names and cities are other people's typing.** Anything from the database goes into a
+page with `textContent`, or through `esc()` (`leaderboard-app.js`, `map/data.js`).
+
+**Visitor counts** are `js/count.js` on every page: Vercel Web Analytics, no cookies, free
+plan. Signing up counts as `/signed-up` and pressing Log my steps as `/log-email-opened`.
+Never put it on `confirm.html`, whose address holds a sign-in code.
+
+### When the event date changes
+Change `EVENT_DATE` and `EVENT_DAY` in `tests/event-date-contract.test.js` first, run the
+tests, and fix each line they name. Two things need making, not only typing: the calendar
+file in `assets/`, and the share picture (`tools/share-picture.html` says how).
 
 ## File Structure
 ```
 index.html             ← Conversion landing page
 tiers.html             ← Tier guide + The Wall
+log.html               ← Log my steps (/log)
+safety.html            ← Get home: the safety page (/safety)
 sun.html               ← Walk-to-the-sun visualization (Three.js)
 world-map.html         ← Flat world map (standalone + iframe embed)
 leaderboard.html       ← Claim Board (globe + list + world-map embed + merged settings)
@@ -47,16 +65,21 @@ leaderboard-app.js     ← Claim Board logic
 journey/               ← Journey to the Sun (React via Babel CDN)
 css/style.css          ← Shared styles (token-driven custom properties)
 css/sun.css            ← sun.html visualizer styles
+css/log.css            ← The log form
 map/                   ← World map engine (data.js, world-map.js, world-map.css)
 js/main.js             ← Stars, reveals, countdown, sticky CTA, nav menu, signup form, live stats, tier walls
 js/space-journey.js    ← Three.js space journey (used by sun.html)
 js/three.min.js        ← Three.js library (r152)
+js/log.js              ← The log form: checks it, then writes the email
+js/count.js            ← Visitor counts
 js/config.js           ← Supabase public keys (safe for frontend, RLS protects data)
 js/sky.js, js/sky-elements.js, js/lava.js  ← ORPHANED (v2 landing effects, kept for history)
 textures/              ← Earth/cloud/moon textures (1k mobile, 2k desktop)
-img/                   ← Badges (360px web), founder-poster.jpg, friends-1..4.jpg
-assets/                ← Favicons: self-adapting favicon.svg (light/dark), PNG ladder, .ico, site.webmanifest
-serve.py               ← Local no-cache dev server (python3 serve.py [port], default 8080)
+img/                   ← Badges (360px web), founder-poster.jpg, friends-1..4.jpg, share.jpg (the picture on shared links)
+assets/                ← Favicons: self-adapting favicon.svg (light/dark), PNG ladder, .ico, site.webmanifest. Also january-4.ics, the calendar file
+tools/                 ← share-picture.html, which makes img/share.jpg. Never deployed
+tests/                 ← node --test tests/*.test.js
+serve.py               ← Local no-cache dev server (python3 serve.py [port], default 8080). Follows vercel.json's rewrites
 supabase/
   functions/
     loops-signup/

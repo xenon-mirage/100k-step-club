@@ -309,9 +309,9 @@
         const sz = 7 + TIER_PRESTIGE[tier] * 1.4;
         el.style.setProperty('--core', sz + 'px');
         if (TIER_PRESTIGE[tier] >= 5) el.classList.add('hot');
-        el.innerHTML = '<span class="halo"></span><span class="core"></span><span class="label">' + c.city + '</span>';
+        el.innerHTML = '<span class="halo"></span><span class="core"></span><span class="label">' + esc(c.city) + '</span>';
       } else {
-        el.innerHTML = '<span class="core"></span><span class="label">' + c.city + '</span>';
+        el.innerHTML = '<span class="core"></span><span class="label">' + esc(c.city) + '</span>';
       }
       const tiers = new Set(Object.keys(c.claims));
       el.addEventListener('pointermove', (e) => { e.stopPropagation(); showCityCard(c, e); });
@@ -412,20 +412,20 @@
     const a = co.agg;
     let body;
     if (!co.dominantTier) {
-      body = `<div class="hc-top"><span class="hc-name">${co.country}</span></div>
+      body = `<div class="hc-top"><span class="hc-name">${esc(co.country)}</span></div>
         <div class="hc-unclaimed">${a.members} signed up · no tier claimed yet</div>
         <div class="hc-foot">Be the first <span class="arr">→</span></div>`;
     } else {
       const slam = a.grandSlam ? `<div class="hc-slam">Grand slam · all six tiers</div>` : '';
-      body = `<div class="hc-top"><span class="hc-name">${co.country}</span>${tierBadge(co.dominantTier)}</div>
+      body = `<div class="hc-top"><span class="hc-name">${esc(co.country)}</span>${tierBadge(co.dominantTier)}</div>
         ${slam}
         <div class="hc-steps"><span class="k">Steps walked</span><span class="v">${fmtSteps(a.steps)}</span></div>
         <div class="hc-grid">
           <div class="hc-cell"><div class="k">Walkers</div><div class="v"><span class="mono">${a.walkers}</span></div></div>
           <div class="hc-cell"><div class="k">Cities lit</div><div class="v"><span class="mono">${a.claimed}</span><span style="color:var(--text-dim)"> / ${a.members}</span></div></div>
-          <div class="hc-cell"><div class="k">Top city</div><div class="v">${a.topCity.city}</div></div>
+          <div class="hc-cell"><div class="k">Top city</div><div class="v">${esc(a.topCity.city)}</div></div>
           <div class="hc-cell"><div class="k">Fastest</div><div class="v"><span class="mono">${fmtTime(a.fastest.time_seconds)}</span></div></div>
-          <div class="hc-cell full"><div class="k">Most recent</div><div class="v">${a.recent.holder} · ${a.recent.city} <span style="color:var(--text-dim);font-weight:500">${fmtDate(a.recent.date)}</span></div></div>
+          <div class="hc-cell full"><div class="k">Most recent</div><div class="v">${esc(a.recent.holder)} · ${esc(a.recent.city)} <span style="color:var(--text-dim);font-weight:500">${fmtDate(a.recent.date)}</span></div></div>
         </div>
         <div class="hc-foot">Click to explore <span class="arr">→</span></div>`;
     }
@@ -437,21 +437,21 @@
     const tier = cityHighestTier(c);
     let body;
     if (!tier) {
-      body = `<div class="hc-top"><span class="hc-name">${c.city}</span></div>
-        <div class="hc-unclaimed">${c.country} · signed up, unclaimed</div>
+      body = `<div class="hc-top"><span class="hc-name">${esc(c.city)}</span></div>
+        <div class="hc-unclaimed">${esc(c.country)} · signed up, unclaimed</div>
         <div class="hc-foot">Be the first <span class="arr">→</span></div>`;
     } else {
       const cl = c.claims[tier][0];
       const walkers = cityWalkers(c);
-      body = `<div class="hc-top"><span class="hc-name">${c.city}</span>${tierBadge(tier)}</div>
+      body = `<div class="hc-top"><span class="hc-name">${esc(c.city)}</span>${tierBadge(tier)}</div>
         <div class="hc-steps"><span class="k">Steps walked</span><span class="v">${fmtSteps(citySteps(c))}</span></div>
         <div class="hc-grid">
-          <div class="hc-cell"><div class="k">Holder</div><div class="v">${cl.holder}</div></div>
+          <div class="hc-cell"><div class="k">Holder</div><div class="v">${esc(cl.holder)}</div></div>
           <div class="hc-cell"><div class="k">Time</div><div class="v"><span class="mono">${fmtTime(cl.time_seconds)}</span></div></div>
           <div class="hc-cell"><div class="k">Walkers</div><div class="v"><span class="mono">${walkers}</span></div></div>
           <div class="hc-cell"><div class="k">Claimed</div><div class="v" style="font-size:.74rem">${fmtDate(cl.date)}</div></div>
         </div>
-        <div class="hc-foot">${c.country} · click to explore <span class="arr">→</span></div>`;
+        <div class="hc-foot">${esc(c.country)} · click to explore <span class="arr">→</span></div>`;
     }
     hcard.innerHTML = body;
     hcard.classList.add('on');
@@ -482,7 +482,7 @@
       <div class="detail-hd">
         <div class="detail-close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
         <div class="detail-eyebrow">${dt ? tiersHeld.length + ' tiers held' : 'Awaiting first claim'}</div>
-        <div class="detail-title">${co.country}</div>
+        <div class="detail-title">${esc(co.country)}</div>
         <div class="detail-tierline">${dt ? tierBadge(dt, 'tier-badge') : '<span class="hc-unclaimed">No tier claimed yet</span>'}</div>
       </div>
       <div class="detail-body">
@@ -518,8 +518,8 @@
     detail.innerHTML = `
       <div class="detail-hd">
         <div class="detail-close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-        <div class="detail-eyebrow">${c.country}${c.state ? ' · ' + c.state : ''}</div>
-        <div class="detail-title">${c.city}</div>
+        <div class="detail-eyebrow">${esc(c.country)}${c.state ? ' · ' + esc(c.state) : ''}</div>
+        <div class="detail-title">${esc(c.city)}</div>
         <div class="detail-tierline">${tier ? tierBadge(tier, 'tier-badge') : '<span class="hc-unclaimed">Unclaimed</span>'}</div>
       </div>
       <div class="detail-body">
@@ -537,8 +537,8 @@
   function drow(color, label, sub, time, holderRight, dateRight) {
     return `<div class="drow">
       <span class="dd" style="color:${color};background:${color}"></span>
-      <div class="dl">${label}${sub ? `<span class="sub">${sub}</span>` : ''}</div>
-      <div class="dr">${time ? `<div class="tm">${time}</div>` : ''}${(holderRight || dateRight) ? `<div class="dt">${holderRight || dateRight}</div>` : ''}</div>
+      <div class="dl">${esc(label)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>
+      <div class="dr">${time ? `<div class="tm">${time}</div>` : ''}${(holderRight || dateRight) ? `<div class="dt">${esc(holderRight || dateRight)}</div>` : ''}</div>
     </div>`;
   }
   function revealDetail() {
@@ -598,8 +598,8 @@
       results.innerHTML = hits.map((h, i) => `
         <div class="sr-item" data-i="${i}">
           <span class="sr-dot" style="color:${h.tier ? TIER_HEX[h.tier] : '#5c5852'}"></span>
-          <span class="sr-name">${h.name}</span>
-          <span class="sr-meta">${h.type === 'city' ? h.sub : (h.tier ? TIER_NAMES[h.tier] : 'unclaimed')}</span>
+          <span class="sr-name">${esc(h.name)}</span>
+          <span class="sr-meta">${h.type === 'city' ? esc(h.sub) : (h.tier ? TIER_NAMES[h.tier] : 'unclaimed')}</span>
         </div>`).join('');
       results.classList.add('on');
       results.querySelectorAll('.sr-item').forEach((el, i) => el.onclick = () => {

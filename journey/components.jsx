@@ -119,6 +119,7 @@ function Hud() {
           <a href="/journey/" className="nav-link" aria-current="page">Journey</a>
           <a href="/leaderboard.html" className="nav-link">Claim Board</a>
           <a href="/sun.html" className="nav-link">To the Sun</a>
+          <a href="/log" className="nav-link">Log my steps</a>
           <button type="button" className="nav-menu-btn"
                   aria-expanded={menuOpen}
                   onClick={(e) => { e.stopPropagation(); setMenuOpen(o => !o); }}>
@@ -128,10 +129,12 @@ function Hud() {
         </div>
       </nav>
       <div className={"nav-menu" + (menuOpen ? " open" : "")}>
+        <a href="/log">Log my steps</a>
         <a href="/tiers.html">Tiers</a>
         <a href="/journey/" aria-current="page">Journey</a>
         <a href="/leaderboard.html">Claim Board</a>
         <a href="/sun.html">Walk to the Sun</a>
+        <a href="/safety">Safety</a>
       </div>
     </React.Fragment>
   );
@@ -177,7 +180,7 @@ function Hero({ currentSteps, percent, nextMilestone, nextProgress }) {
       </div>
 
       <div className="cta-row">
-        <button className="btn btn-primary">Log your steps</button>
+        <a className="btn btn-primary" href="/log" style={{ textDecoration: "none" }}>Log my steps</a>
         <button className="btn btn-secondary"
                 onClick={() => {
                   const el = document.getElementById("journey");
@@ -248,7 +251,7 @@ function SummaryCards({ currentSteps, percent, nextMilestone, lastMilestone, nex
       <div className="section-head">
         <div className="eyebrow">At a glance</div>
         <h2>Where the&nbsp;community is right&nbsp;now</h2>
-        <p>A snapshot of the collective walk to the Sun. Updates after every verified event day.</p>
+        <p>A snapshot of the collective walk to the Sun. It moves every time a walk gets verified.</p>
       </div>
 
       <MilestoneCounterRibbon currentSteps={currentSteps} nextMilestone={nextMilestone} />
@@ -292,11 +295,11 @@ function SummaryCards({ currentSteps, percent, nextMilestone, lastMilestone, nex
           <div className="eyebrow" style={{ color: "var(--tier-75)" }}>
             <span className="dot"></span> Projection
           </div>
-          <h3>At today's pace</h3>
+          <h3>At this pace</h3>
           <div className="big mono">
-            {etaYears > 999 ? "999+" : etaYears.toFixed(0)} <span style={{ fontSize: ".55em", color: "var(--fg-mid)", WebkitTextFillColor: "var(--fg-mid)" }}>yrs</span>
+            {etaYears === null ? "—" : commaNumber(Math.round(etaYears))} <span style={{ fontSize: ".55em", color: "var(--fg-mid)", WebkitTextFillColor: "var(--fg-mid)" }}>yrs</span>
           </div>
-          <p>Until the community reaches the Sun. Every new walker pulls it closer.</p>
+          <p>Until we reach the Sun, if every year's like the last one. Bring a friend.</p>
         </div>
       </div>
     </section>
@@ -319,15 +322,15 @@ function VerifiedGallery({ verified }) {
   return (
     <section className="section">
       <div className="section-head" style={{ width: "100%" }}>
-        <div className="eyebrow">Recently verified</div>
-        <h2>This month, these&nbsp;walkers fed the&nbsp;counter</h2>
+        <div className="eyebrow">Verified walks</div>
+        <h2>These walkers fed the&nbsp;counter</h2>
         <p>
-          Every verified day, every tier. You can be on this wall — log your next event with
-          Strava, Garmin, or Apple Health.
+          The latest ones first, back to a very long day in Kyoto in 2019. You can be on this
+          wall. Walk one, take a screenshot, and log it.
         </p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
           {[
-            { id: "all", lab: "All recent" },
+            { id: "all", lab: "All of them" },
             { id: "100", lab: "Beat Midnight (100K)" },
             { id: "first", lab: "First-timers" },
           ].map(b => (
@@ -353,7 +356,7 @@ function VerifiedGallery({ verified }) {
       </div>
 
       <div className="verified-foot">
-        Want your walk on here? <a href="#log">Submit a verified day →</a>
+        Want your walk on here? <a href="/log">Log my steps →</a>
       </div>
     </section>
   );

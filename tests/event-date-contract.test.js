@@ -47,6 +47,9 @@ test('active event surfaces contain no stale event date or unsupported event num
     'sun.html',
     'leaderboard.html',
     'support.html',
+    'safety.html',
+    'log.html',
+    'assets/january-4.ics',
     'js/main.js',
     'css/style.css',
     'CLAUDE.md'
@@ -55,4 +58,17 @@ test('active event surfaces contain no stale event date or unsupported event num
     assert.doesNotMatch(source, /June 28|2026-06-28|September 2[68]|2026-09-2[68]|October 3\b|2026-10-03|November 14\b|2026-11-14/i, file);
     assert.doesNotMatch(source, /Global 100K Day(?:&nbsp;|\s)*#\d+/i, file);
   });
+});
+
+test('the share picture, the calendar and the message to a friend carry the active date', function () {
+  const index = read('index.html');
+  const compact = EVENT_DATE.replace(/-/g, '');
+  const after = new Date(event.getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+  assert.ok(index.includes('data-day="' + format({ weekday: 'long', month: 'long', day: 'numeric' }) + '"'), 'what the message says');
+  assert.ok(index.includes('dates=' + compact + '/' + after), 'the Google Calendar link');
+  const file = /href="(\/assets\/[^"]+\.ics)"/.exec(index)[1];
+  const ics = read(file.slice(1));
+  assert.ok(ics.includes('DTSTART;VALUE=DATE:' + compact) && ics.includes('DTEND;VALUE=DATE:' + after), file);
+  assert.ok(ics.split('\r\n').every(function (line) { return line.length <= 75; }), 'calendar lines are short, with the right endings');
+  assert.ok(read('tools/share-picture.html').includes('>' + EVENT_COPY + '<'), 'the picture is made from this');
 });

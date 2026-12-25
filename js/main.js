@@ -22,6 +22,27 @@ var SB = (function () {
 })();
 
 
+/* ========== COPY SOMETHING ==========
+   Resolves true if it's on the clipboard. Older phones and some
+   in-app browsers need the second way. */
+
+function copyText(text) {
+  function byHand() {
+    var box = document.createElement('textarea');
+    var ok = false;
+    box.value = text;
+    box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(box);
+    box.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    box.remove();
+    return ok;
+  }
+  if (!navigator.clipboard || !navigator.clipboard.writeText) return Promise.resolve(byHand());
+  return navigator.clipboard.writeText(text).then(function () { return true; }, byHand);
+}
+
+
 /* ========== STAR FIELD — Dense Milky Way canvas ========== */
 
 (function () {
@@ -650,14 +671,33 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       }
 
       form.hidden = true;
+      readyToShare(tier);
       successEl.hidden = false;
       successEl.focus();
+      if (typeof countPage === 'function') countPage('/signed-up');
     } catch (err) {
       showError('Signups are briefly unavailable. Please try again soon.');
       resetVerification();
       setLoading(false);
     }
   });
+
+  // What a new walker can send a friend, with their own number in it. "25K In The Flow" is 25,000 steps.
+  function readyToShare(tier) {
+    var link = successEl.dataset.link;
+    var steps = (parseInt(tier, 10) * 1000).toLocaleString('en-US');
+    var words = 'I just signed up to walk ' + steps + ' steps in one day. ' + successEl.dataset.day +
+      ', anywhere, done by midnight. Come with me? ' + link;
+    document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(words);
+    var copy = document.getElementById('share-copy');
+    var label = copy.querySelector('span');
+    copy.addEventListener('click', function () {
+      copyText(link).then(function (ok) {
+        label.textContent = ok ? 'Copied' : link.replace('https://www.', '');
+        setTimeout(function () { label.textContent = 'Copy the link'; }, 4000);
+      });
+    });
+  }
 
   function showError(msg, field) {
     errorEl.textContent = msg;

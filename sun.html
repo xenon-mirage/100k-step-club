@@ -8,6 +8,10 @@
   <meta property="og:title" content="Walk to the Sun — 100K Step Club">
   <meta property="og:description" content="187 billion steps from Earth to the sun, one verified walk at a time. Scroll the route.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.100kstepclub.com/img/share.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The 100K badge, and a question: Can you walk 100,000 steps before midnight?">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
@@ -19,8 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="stylesheet" href="css/sun.css?v=1">
+  <script src="/js/count.js?v=1" defer></script>
 </head>
 <body>
 
@@ -39,15 +44,18 @@
       <a href="/journey/" class="nav-link">Journey</a>
       <a href="/leaderboard.html" class="nav-link">Claim Board</a>
       <a href="/sun.html" class="nav-link" aria-current="page">To the Sun</a>
+      <a href="/log" class="nav-link">Log my steps</a>
       <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <a href="/#signup" class="nav-cta">Sign Up</a>
     </div>
   </nav>
   <div class="nav-menu" id="nav-menu">
+    <a href="/log">Log my steps</a>
     <a href="/tiers.html">Tiers</a>
     <a href="/journey/">Journey</a>
     <a href="/leaderboard.html">Claim Board</a>
     <a href="/sun.html" aria-current="page">Walk to the Sun</a>
+    <a href="/safety">Safety</a>
   </div>
 
   <!-- ===== MISSION INTRO ===== -->
@@ -204,12 +212,21 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <p class="f-motto">100,000 steps. One day. Beat Midnight.</p>
+    <div class="f-legal">
+      <a href="/log">Log my steps</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/safety">Safety</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/privacy">Privacy</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/terms">Terms</a>
+    </div>
   </footer>
 
 </div>
 
 <script src="js/three.min.js"></script>
-<script src="js/main.js?v=20260926"></script>
+<script src="js/main.js?v=20261231"></script>
 <script src="js/space-journey.js"></script>
 </body>
 </html>

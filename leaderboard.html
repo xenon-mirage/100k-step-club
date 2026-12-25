@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>Claim Board — 100K Step Club</title>
 <meta name="description" content="Which cities have been claimed? See who holds which tier, where, and in what time.">
+<meta property="og:title" content="Claim Board — 100K Step Club">
+<meta property="og:description" content="Which cities have been claimed? See who holds which tier, where, and in what time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.100kstepclub.com/img/share.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 100K badge, and a question: Can you walk 100,000 steps before midnight?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -189,7 +197,7 @@ img { display: block; max-width: 100%; }
 }
 .topbar-menu a:hover { background: rgba(255,107,0,.1); color: #fbbf24; }
 .topbar-menu a[aria-current="page"] { color: #fbbf24; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .topbar-link { display: none; }
   .topbar-menu-btn { display: inline-flex; }
 }
@@ -878,6 +886,10 @@ body.show-leaders-only .tier-row--rank { display: none; }
 .foot-cta .arrow { transition: transform .25s var(--ease-out); }
 .foot-cta:hover .arrow { transform: translateX(4px); }
 
+.foot-also { margin-top: 18px; font-size: .92rem; color: var(--text-mid); }
+.foot-also a { color: var(--fire); text-decoration: none; border-bottom: 1px solid rgba(255,107,0,.3); }
+.foot-also + .foot-also a { color: var(--text-mid); border-color: transparent; }
+
 .foot-note {
   margin-top: 28px;
   font-family: var(--mono);
@@ -1101,6 +1113,7 @@ body.show-leaders-only .tier-row--rank { display: none; }
 
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 </style>
+<script src="/js/count.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1121,6 +1134,7 @@ body.show-leaders-only .tier-row--rank { display: none; }
       <a href="/journey/" class="topbar-link">Journey</a>
       <a href="/leaderboard.html" class="topbar-link" aria-current="page">Claim Board</a>
       <a href="/sun.html" class="topbar-link">To the Sun</a>
+      <a href="/log" class="topbar-link">Log my steps</a>
       <button type="button" class="topbar-menu-btn" id="topbarMenuBtn" aria-expanded="false" aria-controls="topbarMenu">Menu</button>
       <a href="/#signup" class="topbar-cta">Sign Up</a>
       <div class="search-wrap" id="searchWrap">
@@ -1131,10 +1145,12 @@ body.show-leaders-only .tier-row--rank { display: none; }
       </div>
     </div>
     <div class="topbar-menu" id="topbarMenu">
+      <a href="/log">Log my steps</a>
       <a href="/tiers.html">Tiers</a>
       <a href="/journey/">Journey</a>
       <a href="/leaderboard.html" aria-current="page">Claim Board</a>
       <a href="/sun.html">Walk to the Sun</a>
+      <a href="/safety">Safety</a>
       <a href="#world-map">Flat world tracker ↓</a>
     </div>
   </header>
@@ -1197,12 +1213,14 @@ body.show-leaders-only .tier-row--rank { display: none; }
           <p class="foot-eyebrow">How it works</p>
           <p class="foot-line">First verified tier in a city claims it.</p>
           <p class="foot-line">Faster wall-clock time takes the title.</p>
-          <p class="foot-line">A city can have five holders. One per tier.</p>
+          <p class="foot-line">A city can have six holders. One per tier.</p>
           <p class="foot-line">Stay patient. Stay walking.</p>
           <a class="foot-cta" href="/#signup">
             Claim your city
             <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
+          <p class="foot-also">Already walked? <a href="/log">Log my steps</a></p>
+          <p class="foot-also"><a href="/safety">Safety</a> <span aria-hidden="true">&middot;</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="/terms">Terms</a></p>
           <p class="foot-note">Verified tier holders only. Monday, January 4, 2027.</p>
         </footer>
       </div>
@@ -1318,50 +1336,51 @@ const TWEAK_DEFAULS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 const SEED = {
-  // Real snapshot of the live database, 2026-06-11. The page still fetches
-  // live data on every load — this is only the offline/slow-network fallback.
+  // A real snapshot of the live database, 2026-12-25. The page still fetches
+  // live data on every load, so this only shows when that fails or takes too long.
   claims: [
-    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "50K", holder: "Graeme N.", time_seconds: 66720, date: "2019-10-14" },
-    { city: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, tier: "75K", holder: "Graeme N.", time_seconds: 86100, date: "2020-02-22" },
-    { city: "New York", country: "United States", state: "New York", lat: 40.71, lon: -74.01, tier: "50K", holder: "Graeme N.", time_seconds: 31980, date: "2022-06-05" },
-    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "100K", holder: "Graeme N.", time_seconds: 53580, date: "2023-10-11" },
-    { city: "Taipei", country: "Taiwan", lat: 25.03, lon: 121.57, tier: "50K", holder: "Graeme N.", time_seconds: 31260, date: "2023-11-10" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", time_seconds: 57960, date: "2024-05-20" },
-    { city: "Rome", country: "Italy", lat: 41.9, lon: 12.5, tier: "25K", holder: "Graeme N.", time_seconds: 30060, date: "2024-06-07" },
-    { city: "Palm Springs", country: "United States", state: "California", lat: 33.83, lon: -116.55, tier: "50K", holder: "Graeme N.", time_seconds: 30120, date: "2024-12-23" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "50K", holder: "Graeme N.", time_seconds: 30420, date: "2026-04-18" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Brendan K.", time_seconds: 4500, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Aqsa M.", time_seconds: 9000, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "10K", holder: "Jaclyn L.", time_seconds: 10800, date: "2026-05-02" },
-    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Nicole L.", time_seconds: 16740, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Vlad M.", time_seconds: 37800, date: "2026-05-02" },
-    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Jason R.", time_seconds: 43260, date: "2026-05-02" },
-    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Zane K.", time_seconds: 43380, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "25K", holder: "Morgana C.", time_seconds: 47820, date: "2026-05-02" },
-    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.8747, tier: "25K", holder: "Milda S.", time_seconds: 50460, date: "2026-05-02" },
-    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.8747, tier: "25K", holder: "Matt O.", time_seconds: 50520, date: "2026-05-02" },
-    { city: "Accra", country: "Ghana", lat: 5.6, lon: -0.19, tier: "35K", holder: "Dylan P.", time_seconds: 51780, date: "2026-05-02" },
-    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", time_seconds: 62040, date: "2026-05-02" }
+    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 66720, date: "2019-10-14" },
+    { city: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, tier: "75K", holder: "Graeme N.", steps: 75000, time_seconds: 86100, date: "2020-02-22" },
+    { city: "New York", country: "United States", state: "New York", lat: 40.71, lon: -74.01, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 31980, date: "2022-06-05" },
+    { city: "Kyoto", country: "Japan", lat: 35.01, lon: 135.77, tier: "100K", holder: "Graeme N.", steps: 100000, time_seconds: 53580, date: "2023-10-11" },
+    { city: "Taipei", country: "Taiwan", lat: 25.03, lon: 121.57, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 31260, date: "2023-11-10" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", steps: 100000, time_seconds: 57960, date: "2024-05-20" },
+    { city: "Rome", country: "Italy", lat: 41.9, lon: 12.5, tier: "25K", holder: "Graeme N.", steps: 25000, time_seconds: 30060, date: "2024-06-07" },
+    { city: "Palm Springs", country: "United States", state: "California", lat: 33.83, lon: -116.55, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 30120, date: "2024-12-23" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "50K", holder: "Graeme N.", steps: 50000, time_seconds: 30420, date: "2026-04-18" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Brendan K.", steps: 12309, time_seconds: 4500, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "10K", holder: "Aqsa M.", steps: 10520, time_seconds: 9000, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "10K", holder: "Jaclyn L.", steps: 17937, time_seconds: 10800, date: "2026-05-02" },
+    { city: "Brooklyn", country: "United States", state: "New York", lat: 40.6782, lon: -73.9442, tier: "10K", holder: "Andrew M.", steps: 22877, time_seconds: 12900, date: "2026-05-02" },
+    { city: "Brooklyn", country: "United States", state: "New York", lat: 40.6782, lon: -73.9442, tier: "10K", holder: "Sam P.", steps: 22523, time_seconds: 12900, date: "2026-05-02" },
+    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Nicole L.", steps: 25661, time_seconds: 16740, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Vlad M.", steps: 30910, time_seconds: 37800, date: "2026-05-02" },
+    { city: "San Francisco", country: "United States", state: "California", lat: 37.77, lon: -122.42, tier: "25K", holder: "Jason R.", steps: 26643, time_seconds: 43260, date: "2026-05-02" },
+    { city: "Vancouver", country: "Canada", state: "British Columbia", lat: 49.28, lon: -123.12, tier: "25K", holder: "Zane K.", steps: 26554, time_seconds: 43380, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "25K", holder: "Morgana C.", steps: 33423, time_seconds: 47820, date: "2026-05-02" },
+    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.875, tier: "25K", holder: "Milda S.", steps: 30261, time_seconds: 50460, date: "2026-05-02" },
+    { city: "Pleasanton", country: "United States", state: "California", lat: 37.6624, lon: -121.875, tier: "25K", holder: "Matt O.", steps: 30261, time_seconds: 50520, date: "2026-05-02" },
+    { city: "Accra", country: "Ghana", lat: 5.6, lon: -0.19, tier: "35K", holder: "Dylan P.", steps: 35987, time_seconds: 51780, date: "2026-05-02" },
+    { city: "Toronto", country: "Canada", state: "Ontario", lat: 43.65, lon: -79.38, tier: "100K", holder: "Graeme N.", steps: 100540, time_seconds: 62040, date: "2026-05-02" },
+    { city: "Madrid", country: "Spain", lat: 40.42, lon: -3.7, tier: "75K", holder: "Adrian", steps: 75058, time_seconds: 46920, date: "2026-10-16" },
+    { city: "Madrid", country: "Spain", lat: 40.42, lon: -3.7, tier: "100K", holder: "Pablo", steps: 112000, time_seconds: 61200, date: "2026-10-16" }
   ],
   signup_only: [
     { city: "Calgary", country: "Canada", state: "Alberta", lat: 51.05, lon: -114.07 },
     { city: "Halifax", country: "Canada", state: "Nova Scotia", lat: 44.65, lon: -63.58 },
-    { city: "London", country: "United Kingdom", lat: 51.51, lon: -0.13 },
-    { city: "Montreal", country: "Canada", state: "Quebec", lat: 45.5, lon: -73.57 }
+    { city: "Montreal", country: "Canada", state: "Quebec", lat: 45.5, lon: -73.57 },
+    { city: "Stockholm", country: "Sweden", lat: 59.33, lon: 18.07 },
+    { city: "London", country: "United Kingdom", lat: 51.51, lon: -0.13 }
   ]
 };
 
 // Hero copy variants
 const HERO_COPY = {
   pre: [
-    `The world is mostly dark. Help me <em>light it up.</em> Monday, January 4.`,
-    `Six cities claimed. <em>One hundred and ninety to go.</em> See you Monday, January 4.`,
-    `Your city's waiting. <em>Nobody's holding the title yet.</em>`
+    `The world is mostly dark. Help me <em>light it up.</em> Monday, January 4.`
   ],
   post: [
-    `First global day is behind us. <em>Next one is bigger.</em>`,
-    `Twenty-five cities lit. <em>Yours isn't on the board yet.</em>`,
-    `The first map is live. <em>Come draw the next one with us.</em>`
+    `First global day is behind us. <em>Next one is bigger.</em>`
   ]
 };
 
@@ -1372,16 +1391,9 @@ const TIER_PRESTIGE = { "10K": 1, "25K": 2, "35K": 3, "50K": 4, "75K": 5, "100K"
 // Current state
 let state = Object.assign({}, TWEAK_DEFAULS);
 
-// Derived: what claims are active for current state.
-// When live Supabase data has loaded, bypass seed-preview slicing and return everything.
+// Every verified walk: the live ones once they've loaded, the snapshot until then.
 function activeData() {
-  if (window.__LIVE_DATA_LOADED) {
-    return { claims: SEED.claims, signup_only: SEED.signup_only };
-  }
-  if (state.state === "pre") {
-    return { claims: SEED.claims.slice(0, 6), signup_only: SEED.signup_only };
-  }
-  return { claims: SEED.claims, signup_only: [] };
+  return { claims: SEED.claims, signup_only: SEED.signup_only };
 }
 
 // Build city index
@@ -1486,8 +1498,9 @@ function buildIndex(data) {
 
   // Global stats
   const claimedCities = Array.from(cities.values()).filter(c => Object.keys(c.claims).length > 0).length;
-  const totalWalkers = data.claims.length;
-  const countryCount = countries.size;
+  // People, not walks: some of us have walked more than once. And only countries somebody's walked in.
+  const totalWalkers = new Set(data.claims.map(c => c.holder)).size;
+  const countryCount = Array.from(countries.values()).filter(co => co.claimed > 0).length;
 
   // Countries sorted by # claims desc, then name
   const countriesList = Array.from(countries.values()).sort((a, b) => {
@@ -1569,7 +1582,7 @@ window.loadLeaderboardData = async function () {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
-<script src="leaderboard-app.js?v=36"></script>
+<script src="leaderboard-app.js?v=37"></script>
 
 <script>
 /* ── v3 additions: topbar menu + merged world-map settings bridge ── */

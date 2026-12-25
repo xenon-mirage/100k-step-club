@@ -376,7 +376,7 @@ a { color: inherit; }
 }
 
 /* Mobile: collapse pills into the Menu button */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .nav-link { display: none; }
   .nav-menu-btn { display: inline-flex; }
   .nav-cta { padding: .5rem .95rem; font-size: .68rem; }
@@ -536,7 +536,8 @@ a { color: inherit; }
   line-height: .98;
   letter-spacing: -.03em;
   max-width: 12ch;
-  margin: 0 auto;
+  margin: 0 auto -.12em;
+  padding-bottom: .12em;   /* room for the tail of the g in midnight */
   background: linear-gradient(135deg, var(--fire), var(--fire-hot), var(--fire-mid), var(--fire));
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -581,6 +582,14 @@ a { color: inherit; }
   margin-top: 2.4rem;
   opacity: 0;
   animation: fadeUp .8s var(--ease-out) forwards 1s;
+}
+
+.hero-log {
+  margin-top: 1.3rem;
+  font-size: .95rem;
+  color: var(--text-mid);
+  opacity: 0;
+  animation: fadeUp .8s var(--ease-out) forwards 1.1s;
 }
 
 .scroll-cue {
@@ -1146,6 +1155,8 @@ a { color: inherit; }
 
 .form-helper-input { margin-top: .6rem; }
 
+.form-safety { margin-top: 1rem; text-align: center; font-size: .84rem; }
+
 .form-error {
   margin-top: 1rem;
   font-size: .9rem;
@@ -1189,6 +1200,24 @@ a { color: inherit; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.form-success-next {
+  margin-top: 1.4rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.form-success p { text-wrap: balance; }
+
+.share-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1.4rem;
+}
+
+.share-row .btn { width: 100%; max-width: 320px; }
 
 .form-success-ps {
   margin-top: 1.2rem;
@@ -1441,30 +1470,32 @@ a { color: inherit; }
   font-size: .82rem;
   letter-spacing: .35em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: #857f76;
 }
 
 /* Legal links — privacy + terms. Lives in the shared sheet so it
    renders on every page's footer, not just the support pages. */
 .f-legal {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: .5rem 1rem;
   margin-top: 1.3rem;
 }
 
 .f-legal a {
   font-family: var(--sans);
-  font-size: .72rem;
-  letter-spacing: .05em;
-  color: var(--text-dim);
+  font-size: .8rem;
+  letter-spacing: .03em;
+  padding: .3rem 0;
+  color: var(--text-mid);
   text-decoration: none;
   transition: color .3s;
 }
 
 .f-legal a:hover,
-.f-legal a[aria-current="page"] { color: var(--text-mid); }
+.f-legal a[aria-current="page"] { color: var(--text); }
 
 .f-sep { color: var(--text-dim); opacity: .45; font-size: .72rem; }
 

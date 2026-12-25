@@ -8,6 +8,10 @@
   <meta property="og:title" content="The Tiers — 100K Step Club">
   <meta property="og:description" content="Six tiers from 10K to 100K steps. Pick the one that scares you a little.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.100kstepclub.com/img/share.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The 100K badge, and a question: Can you walk 100,000 steps before midnight?">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
@@ -19,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script src="/js/count.js?v=1" defer></script>
 </head>
 <body>
 
@@ -38,22 +43,25 @@
       <a href="/journey/" class="nav-link">Journey</a>
       <a href="/leaderboard.html" class="nav-link">Claim Board</a>
       <a href="/sun.html" class="nav-link">To the Sun</a>
+      <a href="/log" class="nav-link">Log my steps</a>
       <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <a href="/#signup" class="nav-cta">Sign Up</a>
     </div>
   </nav>
   <div class="nav-menu" id="nav-menu">
+    <a href="/log">Log my steps</a>
     <a href="/tiers.html" aria-current="page">Tiers</a>
     <a href="/journey/">Journey</a>
     <a href="/leaderboard.html">Claim Board</a>
     <a href="/sun.html">Walk to the Sun</a>
+    <a href="/safety">Safety</a>
   </div>
 
   <!-- ===== TIERS HERO ===== -->
   <header class="tiers-hero">
     <p class="eyebrow v">The Tier System</p>
     <h1 class="section-title v">Six tiers. One midnight.</h1>
-    <p class="tiers-hero-sub">Every tier is the same day at a different intensity. Start where you are. Come back next month for the one above it.</p>
+    <p class="tiers-hero-sub">Every tier is the same day at a different intensity. Start where you are. Come back for the one above it.</p>
   </header>
 
   <!-- ===== TIER BLOCKS ===== -->
@@ -72,6 +80,11 @@
       <p class="tier-stat-text"><span>~62% of people on Earth</span><span>~5 billion</span></p>
       <p class="wall-label">The Wall — verified First Light walkers</p>
       <div class="wall" data-wall="10K">
+        <span class="wall-chip"><strong>Brendan K.</strong> — Toronto</span>
+        <span class="wall-chip"><strong>Aqsa M.</strong> — Toronto</span>
+        <span class="wall-chip"><strong>Jaclyn L.</strong> — Vancouver</span>
+        <span class="wall-chip"><strong>Andrew M.</strong> — Brooklyn</span>
+        <span class="wall-chip"><strong>Sam P.</strong> — Brooklyn</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -89,7 +102,14 @@
       <p class="tier-stat-text"><span>~25% of people on Earth</span><span>~2 billion</span></p>
       <p class="wall-label">The Wall — verified In The Flow walkers</p>
       <div class="wall" data-wall="25K">
-        <span class="wall-chip"><strong>Graeme</strong> — Rome</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Rome</span>
+        <span class="wall-chip"><strong>Nicole L.</strong> — San Francisco</span>
+        <span class="wall-chip"><strong>Vlad M.</strong> — Vancouver</span>
+        <span class="wall-chip"><strong>Jason R.</strong> — San Francisco</span>
+        <span class="wall-chip"><strong>Zane K.</strong> — Vancouver</span>
+        <span class="wall-chip"><strong>Morgana C.</strong> — Toronto</span>
+        <span class="wall-chip"><strong>Milda S.</strong> — Pleasanton</span>
+        <span class="wall-chip"><strong>Matt O.</strong> — Pleasanton</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -107,7 +127,7 @@
       <p class="tier-stat-text"><span>~10% of people on Earth</span><span>~800 million</span></p>
       <p class="wall-label">The Wall — verified Realizing walkers</p>
       <div class="wall" data-wall="35K">
-        <span class="wall-empty">Nobody yet. This tier is one month old.</span>
+        <span class="wall-chip"><strong>Dylan P.</strong> — Accra</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -125,11 +145,11 @@
       <p class="tier-stat-text"><span>~1.5% of people on Earth</span><span>~120 million</span></p>
       <p class="wall-label">The Wall — verified Heating Up walkers</p>
       <div class="wall" data-wall="50K">
-        <span class="wall-chip"><strong>Graeme</strong> — Toronto</span>
-        <span class="wall-chip"><strong>Graeme</strong> — Kyoto</span>
-        <span class="wall-chip"><strong>Graeme</strong> — Taipei</span>
-        <span class="wall-chip"><strong>Graeme</strong> — New York</span>
-        <span class="wall-chip"><strong>Graeme</strong> — Palm Springs</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Kyoto</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — New York</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Taipei</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Palm Springs</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Toronto</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -147,7 +167,8 @@
       <p class="tier-stat-text"><span>~0.08% of people on Earth</span><span>~6 million</span></p>
       <p class="wall-label">The Wall — verified Enter Night walkers</p>
       <div class="wall" data-wall="75K">
-        <span class="wall-chip"><strong>Graeme</strong> — Tokyo</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Tokyo</span>
+        <span class="wall-chip"><strong>Adrian</strong> — Madrid</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -165,8 +186,9 @@
       <p class="tier-stat-text"><span>~0.002% of people on Earth</span><span>~200,000</span></p>
       <p class="wall-label">The Wall — verified Beat Midnight walkers</p>
       <div class="wall" data-wall="100K">
-        <span class="wall-chip"><strong>Graeme</strong> — Toronto</span>
-        <span class="wall-chip"><strong>Graeme</strong> — Kyoto</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Kyoto</span>
+        <span class="wall-chip"><strong>Graeme N.</strong> — Toronto</span>
+        <span class="wall-chip"><strong>Pablo</strong> — Madrid</span>
         <a class="wall-chip wall-chip--you" href="/#signup">Your name &rarr;</a>
       </div>
     </div>
@@ -183,7 +205,7 @@
           <span class="rule-num">01</span>
           <div>
             <h3>Screenshot your steps</h3>
-            <p>Strava, Garmin, or Apple Health, showing your step count and the date. That's the whole submission.</p>
+            <p>Strava, Garmin, or Apple Health, showing your step count and the date. <a href="/log" class="xlink">Log it here</a>. That's the whole submission.</p>
           </div>
         </li>
         <li class="rule-card">
@@ -247,6 +269,10 @@
     </div>
     <p class="f-motto">100,000 steps. One day. Beat Midnight.</p>
     <div class="f-legal">
+      <a href="/log">Log my steps</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
+      <a href="/safety">Safety</a>
+      <span class="f-sep" aria-hidden="true">&middot;</span>
       <a href="/privacy">Privacy</a>
       <span class="f-sep" aria-hidden="true">&middot;</span>
       <a href="/terms">Terms</a>
@@ -257,6 +283,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
-<script src="js/main.js?v=20260926"></script>
+<script src="js/main.js?v=20261231"></script>
 </body>
 </html>

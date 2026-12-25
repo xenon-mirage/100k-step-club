@@ -881,6 +881,9 @@ h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0;
 }
 .footer .quote { color: var(--fg-mid); font-style: italic; margin: 0 0 14px; }
 .footer .small { font: 400 12px 'DM Sans'; color: var(--fg-dim); letter-spacing: .03em; }
+.footer .also { margin: 0 0 14px; font: 500 14px 'DM Sans'; color: var(--fg-dim); }
+.footer .also a { color: var(--fg-mid); }
+.footer .also a:hover { color: var(--warm); }
 
 body[data-spectacle="off"] .starfield .layer,
 body[data-spectacle="off"] .shooting span,
@@ -1220,7 +1223,7 @@ body[data-spectacle="med"] .scene-layer.active { opacity: .55; }
 .nav-menu a:hover { background: rgba(255,107,0,.1); color: #fbbf24; }
 .nav-menu a[aria-current="page"] { color: #fbbf24; }
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .nav { padding: .9rem 1.2rem; }
   .nav-link { display: none; }
   .nav-menu-btn { display: inline-flex; }
